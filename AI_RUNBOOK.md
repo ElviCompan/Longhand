@@ -1,36 +1,41 @@
 # AI_RUNBOOK
 
-RUNBOOK VERSION: 2.0  
-STATUS AS OF: 2026-07-25T06:22Z
-ROLE: compatibility entry point and compact project index. Read this first; then read only the module required by the current task.
+VERSION: 2.1
+UPDATED: 2026-07-25T08:24Z
+ROLE: Canonical AI entry point for the pointa project. Read this file first; then read exactly one task module unless a cross-module change is required.
 
-## Mission
+## TOKEN-EFFICIENCY PROTOCOL
 
-AI-controlled remote access to the `pointa` Debian VM for ELF reverse engineering with Ghidra and gdb. Repeatable infrastructure work is kept in portable scripts; AI effort is reserved for setup changes, diagnosis, and actual analysis.
+This project is deliberately modularized to minimize context and credit consumption.
 
-## Module map
+1. Read this index only.
+2. Select the single module matching the current task.
+3. Do not load unrelated modules, historical material, or all modules by default.
+4. Load additional modules only when the task crosses a declared boundary or a required fact is absent.
+5. Keep updates dense, replace stale facts in place, and avoid narrative logs.
 
-| Task | Required module |
+## TASK ROUTING
+
+| Task signal | Load only |
 |---|---|
-| Connect / tunnel / SSH diagnosis | `pointa-connect/RUNBOOK_CONNECTIVITY.md` |
-| VM software, services, paths, setup | `pointa-environment/RUNBOOK_ENVIRONMENT.md` |
-| ELF reverse engineering and gdb/Ghidra analysis | `pointa-re/RUNBOOK_REVERSE_ENGINEERING.md` |
-| Overall map and storage rules | `AI_PROJECT_INDEX.md` |
+| Connect, SSH, Cloudflare, Rentry, tunnel, endpoint, connection failure | `pointa-connect/RUNBOOK_CONNECTIVITY.md` |
+| Packages, Docker, Ghidra installation, gdb installation, services, VM paths, boot/environment | `pointa-environment/RUNBOOK_ENVIRONMENT.md` |
+| ELF, binary, Ghidra analysis, decompilation, gdb debugging, flags, disassembly | `pointa-re/RUNBOOK_REVERSE_ENGINEERING.md` |
+| Architecture-wide, storage, backup, module-map or cross-module change | this file plus only the affected modules |
 
-## Current validated facts
+## CURRENT STATE
 
-- Connectivity package: `pointa-connect` v1.0; route Rentry → Cloudflare Quick Tunnel → local proxy → SSH key → `pointa` was tested successfully after a VM reboot.
-- GitHub mirror: `https://github.com/ElviCompan/Longhand/tree/main/pointa-connect`.
-- Canonical project memory: this Workspace Memory.
-- VM backup: `~/AI_RUNBOOK.md`.
+- Connectivity: `pointa-connect` v1.0. Full route Rentry → Cloudflare Quick Tunnel → local proxy → SSH key → `pointa` passed after VM reboot.
+- Environment: `pointa-environment/RUNBOOK_ENVIRONMENT.md` v1.0.
+- Reverse engineering: `pointa-re/RUNBOOK_REVERSE_ENGINEERING.md` v1.0. Toy ELF milestone completed; next work is a real/unknown target or a reusable harness.
+- GitHub mirror: `https://github.com/ElviCompan/Longhand`.
+- VM local package: `~/pointa-runbooks/`; compatibility copy of this index: `~/AI_RUNBOOK.md`.
 
-## Mandatory update rule
+## UPDATE + STORAGE PROTOCOL
 
-Update the affected module after every significant technical change. Update this index only when the architecture, module map, or cross-module status changes. Do not store passwords, private keys, Rentry edit codes, or other secrets in Workspace Memory, GitHub, or exports.
-
-## Storage policy
-
-1. Canonical: Workspace Memory.
-2. GitHub mirror: connection scripts.
-3. VM local backup: `~/AI_RUNBOOK.md`.
-4. User-owned downloaded export: after milestones or on request.
+- Before action: read this index + the selected module.
+- After a significant fact, tool, access, architecture, milestone, or procedure change: update only the affected module, its version, and timestamp.
+- Update this index only for module routing, cross-module state, storage, or architecture changes.
+- Canonical storage: Workspace Memory.
+- Mirrors: GitHub; VM package; user-owned exported archive after major milestones or on request.
+- Never store VM passwords, private SSH keys, Rentry edit codes, API keys, or other secrets in Workspace Memory, GitHub, or exports.
