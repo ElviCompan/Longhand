@@ -1,7 +1,7 @@
 # RUNBOOK_REVERSE_ENGINEERING
 
-RE VERSION: 1.0  
-STATUS AS OF: 2026-07-25T06:22Z
+RE VERSION: 1.1  
+STATUS AS OF: 2026-07-27T06:42Z
 
 ## Scope
 
@@ -44,8 +44,13 @@ Ghidra's decompiled C for `main()` was misleading and was previously misread as 
 - For a real binary, retain the Ghidra project instead of passing `-deleteProject`; provide `.gpr` and `.rep/` to the user for desktop Ghidra review.
 - Manual GUI corrections persist in the same project and should be retained for future AI work.
 
+## chkAuth analysis checkpoint
+
+A separate, neutral continuation protocol is stored in `PROTOCOL_CHKAUTH.md` (**v1.1**). It records the target hash, function map, runtime dependencies, confirmed RSA-verification facts, persistent Ghidra project/artifact paths, known unknowns, and the safe next static-analysis step. Read it only for the `chkAuth` recovery/transfer investigation.
+
 ## Next research directions
 
-1. Analyze a real unknown or more complex ELF; `test_elf` was a warm-up.
-2. Turn the gdb technique into a reusable harness, only after defining safe target-specific parameters.
-3. Export/raw-review Ghidra disassembly as a routine trust cross-check.
+1. Continue static mapping of `chkAuth` RSA post-processing and MAC-data flow using `PROTOCOL_CHKAUTH.md`.
+2. Analyze a real unknown or more complex ELF; `test_elf` was a warm-up.
+3. Turn the gdb technique into a reusable harness, only after defining safe target-specific parameters.
+4. Export/raw-review Ghidra disassembly as a routine trust cross-check.
